@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sàng lọc bệnh lá nhãn từ ảnh chụp. Ảnh được xử lý ngay trên thiết bị của bạn.">
+  <meta name="theme-color" content="#2e7d32">
+  <title>Sàng lọc bệnh lá nhãn</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- TensorFlow.js: nên cùng nhánh 4.x với tensorflowjs dùng khi chuyển đổi mô hình. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌿</span>
+      <div>
+        <h1>Sàng lọc bệnh lá nhãn</h1>
+        <p class="tagline">Chụp một chiếc lá để nhận gợi ý ban đầu</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <ol class="steps" aria-label="Các bước sử dụng">
+      <li><span>1</span>Chụp hoặc chọn ảnh</li>
+      <li><span>2</span>Chờ phân tích</li>
+      <li><span>3</span>Xem gợi ý</li>
+    </ol>
+
+    <p id="banner" class="banner" hidden>
+      Chế độ xem trước: kết quả bên dưới là minh họa, không phải kết quả thật.
+    </p>
+
+    <section class="card" aria-labelledby="upload-title">
+      <h2 id="upload-title" class="visually-hidden">Chọn ảnh</h2>
+      <div class="btn-row">
+        <button type="button" id="btn-cam" class="btn btn-primary" disabled>📷 Chụp ảnh</button>
+        <button type="button" id="btn-file" class="btn btn-secondary" disabled>🖼️ Chọn ảnh</button>
+      </div>
+      <input id="cam" class="visually-hidden" type="file" accept="image/*" capture="environment" tabindex="-1">
+      <input id="file" class="visually-hidden" type="file" accept="image/*" tabindex="-1">
+      <p class="privacy">Ảnh chỉ được xử lý trên thiết bị của bạn, không được tải lên máy chủ.</p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Đang chuẩn bị...</p>
+
+    <section id="preview-card" class="card preview-card" hidden>
+      <img id="preview" alt="Ảnh lá nhãn đã chọn">
+    </section>
+
+    <section id="result" class="card result" tabindex="-1" aria-live="polite" hidden>
+      <span id="r-badge" class="badge"></span>
+      <h2 id="r-name"></h2>
+      <div class="conf-label">
+        <span>Độ tin cậy</span>
+        <strong id="r-conf"></strong>
+      </div>
+      <div class="bar" aria-hidden="true"><div id="r-bar" class="bar-fill"></div></div>
+      <p id="r-message" class="message"></p>
+      <h3>Các khả năng khác</h3>
+      <ul id="r-top" class="top3"></ul>
+      <button type="button" id="again" class="btn btn-secondary wide">Phân loại ảnh khác</button>
+    </section>
+
+    <details class="card">
+      <summary>Mẹo chụp ảnh để kết quả chính xác hơn</summary>
+      <ul>
+        <li>Chụp gần, để chiếc lá chiếm phần lớn khung hình.</li>
+        <li>Chụp nơi đủ sáng, tránh ngược sáng và bóng đổ.</li>
+        <li>Giữ máy ổn định và lấy nét vào lá.</li>
+        <li>Nếu lá có triệu chứng, chụp cả mặt trên và mặt dưới.</li>
+      </ul>
+    </details>
+
+    <details class="card">
+      <summary>Lưu ý quan trọng</summary>
+      <p>Công cụ chỉ đưa ra gợi ý sàng lọc ban đầu và không thay thế chẩn đoán của cán bộ kỹ thuật.
+         Trước khi phun thuốc hoặc bón phân, hãy nhờ cán bộ khuyến nông hoặc kỹ sư nông nghiệp xác nhận.</p>
+      <p>Mô hình được huấn luyện trên một bộ ảnh có hạn, nên có thể nhầm lẫn với ảnh chụp trong điều kiện khác.</p>
+    </details>
+  </main>
+
+  <footer class="foot">
+    <p>Phiên bản thử nghiệm</p>
+  </footer>
+</body>
+</html>

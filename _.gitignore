@@ -1,0 +1,15 @@
+# Ảnh huấn luyện và dữ liệu riêng tư (không đưa lên GitHub)
+data/
+
+# Trọng số và file trung gian nặng, tạo lại được bằng longan_ai.py
+longan_tf.keras
+longan_saved_model/
+longan_multi.pt
+longan_multi.onnx
+longan_multi.json
+longan_tf_meta.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
